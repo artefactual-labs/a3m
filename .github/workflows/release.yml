@@ -29,7 +29,7 @@ jobs:
       with:
         persist-credentials: false
     - name: Install the latest version of uv
-      uses: astral-sh/setup-uv@v10.3.3
+      uses: astral-sh/setup-uv@v10.4.0
       with:
         enable-cache: false
         version: latest
@@ -57,7 +57,7 @@ jobs:
         name: python-distributions
         path: dist/
     - name: Install uv
-      uses: astral-sh/setup-uv@v10.3.3
+      uses: astral-sh/setup-uv@v10.4.0
       with:
         enable-cache: false
         version: "0.13.6"
@@ -97,7 +97,7 @@ jobs:
       with:
         cache-binary: false
     - name: Log in to the container registry
-      uses: docker/login-action@v4.7.0
+      uses: docker/login-action@v4.8.0
       with:
         registry: ghcr.io
         username: ${{ github.actor }}
