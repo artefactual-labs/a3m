@@ -1,6 +1,6 @@
 {
   "name": "ci",
-  "engineVersion": "v0.21.11",
+  "engineVersion": "v1.0.0",
   "sdk": {
     "source": "python"
   },

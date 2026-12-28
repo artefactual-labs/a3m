@@ -24,7 +24,7 @@ jobs:
     - uses: actions/checkout@v7.0.1
       with:
         persist-credentials: false
-    - uses: bufbuild/buf-action@v1.6.0
+    - uses: bufbuild/buf-action@v1.7.0
       with:
         input: proto
         lint: true
@@ -33,5 +33,5 @@ jobs:
         pr_comment: false
         push: true
         # Preserve main-branch publishing with the existing BSR token.
-        # jactionlint ignore=secrets-outside-env
+        # arbitre ignore=secrets-outside-env
         token: ${{ secrets.BUF_TOKEN }}

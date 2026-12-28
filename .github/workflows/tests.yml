@@ -27,7 +27,7 @@ jobs:
       with:
         persist-credentials: false
     - name: Install the latest version of uv
-      uses: astral-sh/setup-uv@v10.3.3
+      uses: astral-sh/setup-uv@v10.4.2
       with:
         enable-cache: true
         cache-python: true
@@ -41,24 +41,24 @@ jobs:
       run: ./test.sh
     - name: "Upload coverage report"
       if: ${{ github.repository == 'artefactual-labs/a3m' }}
-      uses: "codecov/codecov-action@v7.1.1"
+      uses: "codecov/codecov-action@v7.2.0"
       with:
         files: ./coverage.xml
         disable_search: true
         plugins: noop
         # Coverage and test reports use the existing repository token.
-        # jactionlint ignore=secrets-outside-env
+        # arbitre ignore=secrets-outside-env
         token: ${{ secrets.CODECOV_TOKEN }}
     - name: Upload test results to Codecov
       if: ${{ !cancelled() && github.repository == 'artefactual-labs/a3m' }}
-      uses: codecov/codecov-action@v7.1.1
+      uses: codecov/codecov-action@v7.2.0
       with:
         files: ./junit.xml
         report_type: test_results
         disable_search: true
         plugins: noop
         # Coverage and test reports use the existing repository token.
-        # jactionlint ignore=secrets-outside-env
+        # arbitre ignore=secrets-outside-env
         token: ${{ secrets.CODECOV_TOKEN }}
   e2e:
     timeout-minutes: 30
@@ -87,7 +87,7 @@ jobs:
     - name: Run acceptance scenarios
       uses: dagger/dagger-for-github@v8.4.1
       with:
-        version: v0.21.11
+        version: v1.0.0
         call: >-
           acceptance --image=/tmp/a3m-acceptance.tar
           export --path=acceptance/reports

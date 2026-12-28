@@ -8,7 +8,7 @@ from a3m.api.transferservice.v1beta1 import (
 )
 
 
-class TransferServiceStub(object):
+class TransferServiceStub:
     """Missing associated documentation comment in .proto file."""
 
     def __init__(self, channel):
@@ -43,7 +43,7 @@ class TransferServiceStub(object):
         )
 
 
-class TransferServiceServicer(object):
+class TransferServiceServicer:
     """Missing associated documentation comment in .proto file."""
 
     def Submit(self, request, context):
@@ -104,7 +104,7 @@ def add_TransferServiceServicer_to_server(servicer, server):
 
 
 # This class is part of an EXPERIMENTAL API.
-class TransferService(object):
+class TransferService:
     """Missing associated documentation comment in .proto file."""
 
     @staticmethod

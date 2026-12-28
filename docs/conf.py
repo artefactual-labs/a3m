@@ -47,4 +47,4 @@ htmlhelp_basename = "a3mdoc"
 
 suppress_warnings = ["image.nonlocal_uri"]
 
-mermaid_version = "11.12.0"
+mermaid_version = "13.0.0"

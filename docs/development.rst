@@ -21,8 +21,8 @@ pinned revision in ``.dagger/src/ci/main.py`` using its Cargo lockfile and
 cache mounts. Service data is discarded after the run. No cloud account is
 required.
 
-Install Dagger **0.21.11** and start a Docker-compatible container engine, then
-run from the repository root::
+Install the Dagger version specified in ``dagger.json`` and start a
+Docker-compatible container engine. Run this from the repository root::
 
     make acceptance
 
@@ -47,9 +47,8 @@ The Dagger function exports reports even when pytest fails. The saved exit code
 must be checked to determine success; ``make acceptance`` and CI do this
 automatically. Status, JUnit results, and logs always come from the same run.
 Reports and local virtual environments are excluded from the test inputs.
-Docker handles the build because Dagger 0.21.11's Dockerfile converter does not
-support all instructions in the production Dockerfile. CI retains its Buildx
-layer cache and does not require Dagger Cloud credentials.
+Docker builds the production image so CI can reuse its Buildx layer cache.
+The acceptance tests run locally without Dagger Cloud credentials.
 
 The production Dockerfile targets AMD64 package repositories. An ARM development
 environment needs an equivalent local Dockerfile supplied explicitly::
