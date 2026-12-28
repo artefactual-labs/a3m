@@ -497,7 +497,7 @@ class Registry:
     def __init__(self, backend: Backend | None = None):
         self.backend = backend or default_backend
 
-    def _file_model(self) -> File:
+    def _file_model(self) -> type[File]:
         return apps.get_model("main.File")  # type: ignore
 
     def get_format_version_by_id(self, id: uuid.UUID) -> FormatVersion | None:

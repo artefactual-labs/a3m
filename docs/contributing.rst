@@ -75,12 +75,12 @@ GitHub Actions dependencies
 Workflow dependencies use version tags in YAML and verified commit
 pins in ``.github/workflows/actions.lock``, including transitive actions.
 CI checks the lockfile with ``gh-actions-lock`` and lints workflows and
-Dependabot configuration with ``jactionlint``. These tools do not require bine.
+Dependabot configuration with ``arbitre``. These tools do not require bine.
 
-Install the pinned GitHub CLI extension and authenticate with GitHub::
+Set ``VERSION`` to the tag pinned in ``.github/workflows/check-actions.yml``::
 
     gh auth login
-    gh extension install github/gh-actions-lock --pin v0.2.0
+    gh extension install github/gh-actions-lock --pin "$VERSION"
 
 After changing an action version, regenerate the lockfile and verify it::
 
@@ -88,7 +88,7 @@ After changing an action version, regenerate the lockfile and verify it::
     make check-actions
     make lint-actions
 
-The lint target runs pinned ``jactionlint`` through ``uvx``. The verification
+The lint target runs pinned ``arbitre`` through ``uvx``. The verification
 target checks dependencies against GitHub without changing files. For an offline
 coverage-only check, use ``gh actions-lock --verify-local``; it does not verify
 upstream provenance. Commit the generated lockfile with workflow changes,

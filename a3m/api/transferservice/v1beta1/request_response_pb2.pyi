@@ -1,12 +1,14 @@
+import datetime
+
 from google.protobuf import timestamp_pb2 as _timestamp_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
+from collections.abc import Iterable as _Iterable, Mapping as _Mapping
 from typing import (
+    Any as _Any,
     ClassVar as _ClassVar,
-    Iterable as _Iterable,
-    Mapping as _Mapping,
     Optional as _Optional,
     Union as _Union,
 )
@@ -39,7 +41,7 @@ class SubmitRequest(_message.Message):
         self,
         name: _Optional[str] = ...,
         url: _Optional[str] = ...,
-        config: _Optional[_Union[ProcessingConfig, _Mapping]] = ...,
+        config: _Optional[_Union[ProcessingConfig, _Mapping[_Any, _Any]]] = ...,
     ) -> None: ...
 
 class SubmitResponse(_message.Message):
@@ -66,7 +68,7 @@ class ReadResponse(_message.Message):
         self,
         status: _Optional[_Union[PackageStatus, str]] = ...,
         job: _Optional[str] = ...,
-        jobs: _Optional[_Iterable[_Union[Job, _Mapping]]] = ...,
+        jobs: _Optional[_Iterable[_Union[Job, _Mapping[_Any, _Any]]]] = ...,
     ) -> None: ...
 
 class ListTasksRequest(_message.Message):
@@ -80,7 +82,7 @@ class ListTasksResponse(_message.Message):
     TASKS_FIELD_NUMBER: _ClassVar[int]
     tasks: _containers.RepeatedCompositeFieldContainer[Task]
     def __init__(
-        self, tasks: _Optional[_Iterable[_Union[Task, _Mapping]]] = ...
+        self, tasks: _Optional[_Iterable[_Union[Task, _Mapping[_Any, _Any]]]] = ...
     ) -> None: ...
 
 class EmptyRequest(_message.Message):
@@ -123,7 +125,9 @@ class Job(_message.Message):
         group: _Optional[str] = ...,
         link_id: _Optional[str] = ...,
         status: _Optional[_Union[Job.Status, str]] = ...,
-        start_time: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...,
+        start_time: _Optional[
+            _Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]
+        ] = ...,
     ) -> None: ...
 
 class Task(_message.Message):
@@ -169,8 +173,12 @@ class Task(_message.Message):
         arguments: _Optional[str] = ...,
         stdout: _Optional[str] = ...,
         stderr: _Optional[str] = ...,
-        start_time: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...,
-        end_time: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...,
+        start_time: _Optional[
+            _Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]
+        ] = ...,
+        end_time: _Optional[
+            _Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]
+        ] = ...,
     ) -> None: ...
 
 class ProcessingConfig(_message.Message):
@@ -258,19 +266,19 @@ class ProcessingConfig(_message.Message):
     aip_compression_algorithm: ProcessingConfig.AIPCompressionAlgorithm
     def __init__(
         self,
-        assign_uuids_to_directories: bool = ...,
-        examine_contents: bool = ...,
-        generate_transfer_structure_report: bool = ...,
-        document_empty_directories: bool = ...,
-        extract_packages: bool = ...,
-        delete_packages_after_extraction: bool = ...,
-        identify_transfer: bool = ...,
-        identify_submission_and_metadata: bool = ...,
-        identify_before_normalization: bool = ...,
-        normalize: bool = ...,
-        transcribe_files: bool = ...,
-        perform_policy_checks_on_originals: bool = ...,
-        perform_policy_checks_on_preservation_derivatives: bool = ...,
+        assign_uuids_to_directories: _Optional[bool] = ...,
+        examine_contents: _Optional[bool] = ...,
+        generate_transfer_structure_report: _Optional[bool] = ...,
+        document_empty_directories: _Optional[bool] = ...,
+        extract_packages: _Optional[bool] = ...,
+        delete_packages_after_extraction: _Optional[bool] = ...,
+        identify_transfer: _Optional[bool] = ...,
+        identify_submission_and_metadata: _Optional[bool] = ...,
+        identify_before_normalization: _Optional[bool] = ...,
+        normalize: _Optional[bool] = ...,
+        transcribe_files: _Optional[bool] = ...,
+        perform_policy_checks_on_originals: _Optional[bool] = ...,
+        perform_policy_checks_on_preservation_derivatives: _Optional[bool] = ...,
         aip_compression_level: _Optional[int] = ...,
         aip_compression_algorithm: _Optional[
             _Union[ProcessingConfig.AIPCompressionAlgorithm, str]

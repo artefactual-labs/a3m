@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.10.0-labs
+# syntax=docker/dockerfile:1.29.0-labs
 
 ARG SYSTEM_IMAGE=default-system
 ARG UV_IMAGE=default-uv
@@ -41,7 +41,7 @@ RUN set -ex \
 	&& UBUNTU_CODENAME=$(. /etc/os-release && printf '%s' "$VERSION_CODENAME") \
 	&& curl --retry 3 -fsSL https://packages.archivematica.org/GPG-KEY-archivematica | gpg --dearmor -o /etc/apt/keyrings/archivematica.gpg \
 	&& echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/archivematica.gpg] https://packages.archivematica.org/1.19.x/ubuntu-externals ${UBUNTU_CODENAME} main" > /etc/apt/sources.list.d/archivematica.list \
-	&& curl --retry 3 -fsSL -o /tmp/repo-mediaarea.deb https://mediaarea.net/repo/deb/repo-mediaarea_1.0-27_all.deb \
+	&& curl --retry 3 -fsSL -o /tmp/repo-mediaarea.deb https://mediaarea.net/repo/deb/repo-mediaarea_1.0-28_all.deb \
 	&& dpkg -i /tmp/repo-mediaarea.deb \
 	&& rm /tmp/repo-mediaarea.deb \
 	&& apt-get update \
@@ -75,7 +75,7 @@ RUN set -ex \
 
 # -----------------------------------------------------------------------------
 
-FROM ghcr.io/astral-sh/uv:0.13.6@sha256:af22a52f5eafef3d78e551599d405c02df61919d18028f0cea8eda93bc9986d0 AS default-uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS default-uv
 FROM ${UV_IMAGE} AS uv
 
 # -----------------------------------------------------------------------------

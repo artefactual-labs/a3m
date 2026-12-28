@@ -27,7 +27,7 @@ class Ci:
         )
         binary = (
             dag.container()
-            .from_("rust:1.99.1-bookworm")
+            .from_("rust:1.100.1-bookworm")
             .with_directory("/src", source)
             .with_workdir("/src")
             .with_mounted_cache(
