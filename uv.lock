@@ -59,7 +59,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "ammcpc", specifier = "~=0.1" },
-    { name = "bagit", git = "https://github.com/artefactual-labs/bagit-python?rev=902051d8410219f6c5f4ce6d43e5b272cf29e89b" },
+    { name = "bagit", specifier = "~=1.9.0" },
     { name = "boto3", specifier = "~=1.28" },
     { name = "click", specifier = "~=8.1" },
     { name = "django", specifier = "~=5.2" },
@@ -218,8 +218,9 @@ wheels = [
 
 [[package]]
 name = "bagit"
-version = "0.1.dev485+g902051d84"
-source = { git = "https://github.com/artefactual-labs/bagit-python?rev=902051d8410219f6c5f4ce6d43e5b272cf29e89b#902051d8410219f6c5f4ce6d43e5b272cf29e89b" }
+version = "1.9.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/a1/a0/8866b4c6f894af0eb10e4964157f3241dd4117700fc010e7825471d51a13/bagit-1.9.0.tar.gz", hash = "sha256:9455006c2d1df88be95ec1fccabc5ea623389589ea4c85b3d85bd256f29d7656", size = 23443, upload-time = "2025-06-13T17:44:26.969Z" }
 
 [[package]]
 name = "beautifulsoup4"
