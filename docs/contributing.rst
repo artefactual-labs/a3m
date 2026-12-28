@@ -49,6 +49,18 @@ is to use the latest version available. Currently:
 .. include:: ../.python-version
    :code:
 
+Building the documentation
+--------------------------
+
+From the project root, run::
+
+    $ make -C docs html
+
+The Makefile uses ``uv`` to build the documentation in an isolated environment
+with the ``docs`` dependency group. This lets Sphinx use a newer Python without
+changing your development environment. Open ``docs/_build/html/index.html`` to
+view the result.
+
 Releases
 --------
 

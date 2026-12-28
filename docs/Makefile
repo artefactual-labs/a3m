@@ -2,7 +2,7 @@
 
 # You can set these variables from the command line.
 SPHINXOPTS    = -W
-SPHINXBUILD   = sphinx-build
+SPHINXBUILD   = uv run --isolated --locked --python 3.13 --no-dev --group docs sphinx-build
 PAPER         =
 BUILDDIR      = _build
 STATICDIR     = _static
